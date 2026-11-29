@@ -14,10 +14,11 @@ decoder-ethereum = { path = "../decoder-ethereum" }
 serde = { workspace = true }
 thiserror = { workspace = true }
 
+# BNB Chain is EVM-compatible and delegates decoding entirely to
+# `decoder-ethereum` (same `EthereumTransaction` type and `EthereumDecoder`).
+# A BNB-specific alloy differential test would re-test identical code already
+# covered by `decoder-ethereum`'s `alloy_differential` suite, so the alloy
+# dev-deps were dead weight (yank risk, zero value) and were removed.
 [dev-dependencies]
-# Blockchain libraries for test validation ONLY
-# Production code will reuse Ethereum decoder (Phase 2)
-alloy-primitives = "0.7"
-alloy-rlp = "0.3"
 serde_json = { workspace = true }
 proptest = { workspace = true }
