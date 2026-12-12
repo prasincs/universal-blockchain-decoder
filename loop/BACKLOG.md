@@ -191,6 +191,25 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12)* **Bump alloy oracle 2.2.0 -> 2.8.0** (and
+  `alloy-primitives` 1.6.1 -> 1.7.3) in decoder-ethereum dev-deps; re-run
+  `alloy_differential`. (Done 2026-12; `cargo update` moved
+  `alloy-consensus`/`alloy-eips` 2.2.0 -> 2.8.0 and `alloy-primitives`
+  1.6.1 -> 1.7.3 in Cargo.lock. No API migration needed — all 7
+  `alloy_differential` tests still agree field-for-field (type, chain_id,
+  nonce, gas, to, value, input, access list, v/r/s, tx hash, recovered
+  sender). No findings. Live `upstream_outdated` 8 -> 5, dropping the three
+  alloy oracle entries.)
+- [ ] *(auto-generated 2026-12)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.0** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Verify: `cargo test -p
+  decoder-solana` passes and `upstream_outdated` drops the entry.
+- [ ] *(auto-generated 2026-12)* **Bump alloy-rlp 0.3.15 -> 0.3.17** in
+  decoder-bnb dev-deps — NOTE: `alloy-rlp` is a dead validation dep (BNB has
+  no real differential test; see the open "BNB vs alloy" item). Fold into the
+  BNB differential work or the dead-dep deletion policy rather than bumping an
+  unused dep in isolation.
+
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
