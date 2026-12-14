@@ -191,6 +191,24 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12)* **Bump alloy oracle 2.2.0 -> 2.8.0** in
+  decoder-ethereum dev-deps; re-run `alloy_differential`. (Done 2026-12;
+  `cargo update -p alloy-consensus -p alloy-eips -p alloy-primitives@1.6.1`
+  moved alloy-consensus/alloy-eips/alloy-serde 2.2.0 -> 2.8.0,
+  alloy-primitives 1.6.1 -> 1.7.3, alloy-trie 0.9.5 -> 0.9.9 in Cargo.lock
+  (the `"2.0"`/`"1.0"` caret dev-dep ranges already allowed it). No API
+  migration needed. All 7 `alloy_differential` tests still agree
+  field-for-field (types, chain_id, nonce, gas, to, value, input, access
+  list, v/r/s, tx hash, recovered sender; EIP-4844 generated + the two
+  rejected defective fixtures). No findings. `upstream_outdated` 9 -> 6.)
+- [ ] *(auto-generated 2026-12)* **Bump rust-bitcoin 0.32.102 -> 0.32.103** in
+  decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. Patch bump.
+  Verify: `cargo test -p decoder-bitcoin` passes and `upstream_outdated`
+  shrinks.
+- [ ] *(auto-generated 2026-12)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.0** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Verify: `cargo test -p
+  decoder-solana` passes and `upstream_outdated` shrinks.
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
