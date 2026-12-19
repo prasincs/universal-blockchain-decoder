@@ -191,6 +191,29 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12)* **Bump rust-bitcoin 0.32.102 -> 0.32.103** in
+  decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. (Done 2026-12;
+  `cargo update -p bitcoin --precise 0.32.103`. Patch bump, no API migration.
+  All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
+  agree field-for-field with the upstream crate. No findings. `bitcoin` no
+  longer appears in `upstream_outdated`.)
+- [ ] *(auto-generated 2026-12)* **Bump alloy oracle 2.2.0 -> 2.9.0** (and
+  `alloy-primitives` 1.6.1 -> 1.8.1) in decoder-ethereum dev-deps; re-run
+  `alloy_differential`. Seven minor versions — watch for API drift in
+  consensus/eips. Acceptance: `cargo test -p decoder-ethereum --test
+  alloy_differential` passes field-for-field; `upstream_outdated` drops the
+  three alloy entries.
+- [ ] *(auto-generated 2026-12)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.1** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Minor bump within 4.x. Acceptance:
+  `cargo test -p decoder-solana` differential test passes; `upstream_outdated`
+  drops the solana entry.
+- [ ] *(auto-generated 2026-12)* **alloy-rlp 0.3.15 -> 0.3.17 is a DEAD dep**
+  (`decoder-bnb:alloy-rlp`, no differential test) — do not bump in isolation;
+  resolve via the open "BNB vs alloy" item (wire a real differential test or
+  delete the deps). Noted here only so the `upstream_outdated` entry has a
+  home.
+
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
@@ -243,12 +266,17 @@ of re-litigating it. Reference decoders first:
   Note: coverage CI (PR events) runs `cargo test --workspace`, which is how
   this finally surfaced; the plain Test Suite integration job still only
   covers core.
-- [ ] **Workspace fails clippy on current stable** — a moving target as the
+- [~] **Workspace fails clippy on current stable** — a moving target as the
   toolchain advances and CI's toolchain lags. Under clippy **1.96.0**
-  (2026-07 observation) the workspace `-D warnings` build fails on
+  (2026-07 observation) the workspace `-D warnings` build failed on
   `decoder-crypto-zk/tests/ecdsa_tests.rs:157` (two `unnecessary_unwrap`:
-  `result1.unwrap()`/`result2.unwrap()` after an `is_ok()` check — rewrite as
-  a `match` or destructure, do NOT weaken the assertion). The earlier
+  `result1.unwrap()`/`result2.unwrap()` after an `is_ok()` check).
+  FIXED 2026-12: rewrote the determinism check as a `match` over
+  `(result1, result2)` (both-Ok asserts value equality, mismatched arms
+  panic) — strictly stronger than the old pair of asserts, nothing weakened.
+  `cargo clippy --all --all-targets --all-features -- -D warnings` now exits 0
+  under clippy 0.1.96. STILL OPEN: pin/refresh the CI toolchain so local and
+  CI clippy agree (the lint set is a moving target). The earlier
   `decoder-optimism` (src/types.rs:397-403, enum at :13) /
   `decoder-evm` (src/registry.rs:177-178) `unnecessary_unwrap` /
   `large_enum_variant` errors reported under 1.94 no longer fire under 1.96.
