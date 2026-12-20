@@ -191,6 +191,22 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12)* **Bump alloy oracle 2.2.0 -> 2.9.0** in
+  decoder-ethereum dev-deps. (Done 2026-12; `cargo update` moved
+  `alloy-consensus`/`alloy-eips` 2.2.0 -> 2.9.0, `alloy-primitives`
+  1.6.1 -> 1.8.1, and `alloy-rlp` 0.3.15 -> 0.3.17 in Cargo.lock. The dev-dep
+  specs (`alloy-consensus`/`alloy-eips` "2.0", `alloy-primitives` "1.0") were
+  unchanged. No API migration needed — all 7 `alloy_differential` tests still
+  agree field-for-field (type, chain_id, nonce, gas, to, value, input, access
+  list, v/r/s, tx hash, recovered sender; EIP-4844 generated; defective-fixture
+  rejections). No findings. `upstream_outdated` 9 -> 5.)
+- [ ] *(auto-generated 2026-12)* **Bump rust-bitcoin 0.32.102 -> 0.32.103** in
+  decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. Verify:
+  `cargo test -p decoder-bitcoin`; `upstream_outdated` shrinks.
+- [ ] *(auto-generated 2026-12)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.1** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Verify:
+  `cargo test -p decoder-solana`; `upstream_outdated` shrinks.
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
@@ -255,6 +271,12 @@ of re-litigating it. Reference decoders first:
   Fix the lints (don't allow-list them) and pin/refresh the CI toolchain so
   local and CI clippy agree.
   Verify: `cargo clippy --all --all-targets --all-features -- -D warnings`.
+  UPDATE 2026-12: the two `ecdsa_tests.rs:157` `unnecessary_unwrap` lints are
+  now FIXED (rewrote `is_ok()` + `unwrap()` as `if let (Ok(v1), Ok(v2))`, no
+  assertion weakened) — surfaced as the blocking clippy failure during the
+  alloy bump iteration, so the Verify command above now passes clean on clippy
+  1.96.0. REMAINING: pin/refresh the CI toolchain so local and CI agree (left
+  open — the lint set is a moving target as the toolchain advances).
 - [ ] *(finding 2026-07, from TON differential work)* **`differential_
   decoders_count` over-counts** — `check_dead_validation_deps` in
   `scripts/loop/health_report.py` classifies a decoder as having a "real
