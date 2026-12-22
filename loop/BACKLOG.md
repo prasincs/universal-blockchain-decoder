@@ -191,6 +191,29 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12-22)* **Bump alloy oracle 2.2.0 -> 2.9.1** in
+  decoder-ethereum dev-deps. (Done 2026-12-22; `cargo update` moved
+  `alloy-consensus`/`alloy-eips` 2.2.0 -> 2.9.1 and `alloy-primitives`
+  1.6.1 -> 1.8.1 in Cargo.lock. No API migration needed — compiles clean and
+  all 7 `alloy_differential` tests still agree field-for-field (type,
+  chain_id, nonce, gas, to, value, input, access list, v/r/s, tx hash,
+  recovered sender). No findings. `upstream_outdated` 9 -> 6.)
+  **Incidental fix**: the newer toolchain clippy (rust-1.96.0) started
+  flagging a pre-existing `unnecessary_unwrap` in
+  `decoder-crypto-zk/tests/ecdsa_tests.rs:156-158` (unrelated to the bump),
+  which broke the loop's `cargo clippy -D warnings` verify gate. Rewrote the
+  double `unwrap`-after-`is_ok` into an `if let (Ok, Ok)` pattern (semantics
+  unchanged; determinism test still passes) to restore a clean lint.
+- [ ] *(auto-generated 2026-12-22)* **Bump rust-bitcoin 0.32.102 -> 0.32.103**
+  in decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. Patch bump.
+  Verify: `cargo test -p decoder-bitcoin --test bitcoin_core_vectors`.
+- [ ] *(auto-generated 2026-12-22)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.2** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Minor bump.
+  Verify: `cargo test -p decoder-solana --test solana_transaction_status_differential`.
+- [ ] *(auto-generated 2026-12-22)* **Bump alloy-rlp 0.3.15 -> 0.3.17** — no
+  dedicated differential test (used transitively); covered by re-pin cadence.
+
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
