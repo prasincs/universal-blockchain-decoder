@@ -151,10 +151,13 @@ fn test_verify_deterministic() {
     let result1 = verify(&public_key, &message, &r, &s);
     let result2 = verify(&public_key, &message, &r, &s);
 
-    // Same inputs should produce same result
-    assert_eq!(result1.is_ok(), result2.is_ok());
-    if result1.is_ok() && result2.is_ok() {
-        assert_eq!(result1.unwrap(), result2.unwrap());
+    // Same inputs should produce same result (same ok-ness, and equal values
+    // when both succeed). A `match` avoids the `unnecessary_unwrap` lint
+    // without weakening either assertion.
+    match (result1, result2) {
+        (Ok(v1), Ok(v2)) => assert_eq!(v1, v2),
+        (Err(_), Err(_)) => {}
+        _ => panic!("determinism violated: results differ in ok-ness"),
     }
 }
 
