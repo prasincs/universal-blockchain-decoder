@@ -191,6 +191,28 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2026-12)* **Bump alloy oracle 2.2.0 -> 2.10.0** in
+  decoder-ethereum dev-deps; re-run `alloy_differential`. (Done 2026-12;
+  `cargo update` moved `alloy-consensus`/`alloy-eips` 2.2.0 -> 2.10.0 and
+  `alloy-primitives` 1.6.1 -> 1.8.1 in Cargo.lock. No API migration needed —
+  all 7 `alloy_differential` tests still agree field-for-field (types,
+  chain_id, nonce, gas, to, value, input, access list, v/r/s, tx hash,
+  recovered sender). No findings. `upstream_outdated` 9 -> 6.)
+- [ ] *(auto-generated 2026-12)* **Bump rust-bitcoin 0.32.102 -> 0.32.103** in
+  decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. Patch bump; expect
+  no API migration. Verify: `cargo test -p decoder-bitcoin --test
+  bitcoin_core_vectors`; `upstream_outdated` drops bitcoin.
+- [ ] *(auto-generated 2026-12)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.2** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`. Minor bump within v4 (keeps the
+  `agave-unstable-api` feature). Verify: `cargo test -p decoder-solana --test
+  solana_transaction_status_differential`; `upstream_outdated` drops
+  solana-transaction-status.
+- [ ] *(auto-generated 2026-12)* **Bump alloy-rlp 0.3.15 -> 0.3.17** in
+  decoder-ethereum. NOTE: `alloy-rlp` is not in the differential-test oracle
+  set (it is used by production RLP code paths, not a test oracle), so this is
+  a plain dependency refresh rather than an oracle re-run; fold it into the
+  "Re-pin cadence" item below unless it drifts into a major version.
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
