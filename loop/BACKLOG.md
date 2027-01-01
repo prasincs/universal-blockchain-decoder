@@ -191,6 +191,29 @@ locked upstream oracle (`upstream_outdated` in `loop/report.json`).
   All 4 `bitcoin_core_vectors` test functions (123 Bitcoin Core vectors) still
   agree field-for-field with the upstream crate. No findings.
   `upstream_outdated` 5 -> 4.)
+- [x] *(auto-generated 2027-01)* **Bump alloy oracle 2.2.0 -> 2.10.0** in
+  decoder-ethereum dev-deps. (Done 2027-01; `cargo update --precise` moved
+  `alloy-consensus`/`alloy-eips` 2.2.0 -> 2.10.0 and `alloy-primitives`
+  1.6.1 -> 1.8.1 in Cargo.lock, all within the existing `"2.0"`/`"1.0"` semver
+  ranges — no Cargo.toml edit. No API migration needed; clean compile. All 7
+  `alloy_differential` tests still agree field-for-field (type, chain_id,
+  nonce, gas, to, value, input, access list, v/r/s, tx hash, recovered
+  sender). No findings. `upstream_outdated` 9 -> 6.)
+- [ ] *(auto-generated 2027-01)* **Bump solana-transaction-status 4.1.2 ->
+  4.5.2** in decoder-solana dev-deps; re-run
+  `solana_transaction_status_differential`.
+  Verify: `cargo test -p decoder-solana --test solana_transaction_status_differential`.
+- [ ] *(auto-generated 2027-01)* **Bump rust-bitcoin 0.32.102 -> 0.32.103** in
+  decoder-bitcoin dev-deps; re-run `bitcoin_core_vectors`. (Patch bump.)
+  Verify: `cargo test -p decoder-bitcoin`.
+- [ ] *(auto-generated 2027-01)* **Bump alloy-rlp 0.3.15 -> 0.3.17** (transitive
+  / dead `decoder-bnb` dev-dep — fold into the "BNB vs alloy" decision rather
+  than bumping a dep that nothing compares against).
+- [ ] *(auto-generated 2027-01)* **pallas-codec/primitives/traverse 0.30.2 ->
+  1.7.0** — major bump, still BLOCKED on the Cardano corpus + the `#[ignore]`
+  stub (see the "Cardano vs pallas" and "Bump pallas 0.30 -> 1.1" items);
+  bumping alone buys nothing measurable.
+
 - [ ] **Re-pin cadence**: `cargo update` of the locked graph on a schedule
   (e.g. monthly), gated by the full test suite + health report, so the
   committed Cargo.lock doesn't fossilize.
